@@ -1,0 +1,29 @@
+name: B12 Submission
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit-to-b12:
+    runs-on: ubuntu-latest
+
+    env:
+      # Edit these three values for your own submission.
+      B12_NAME: "Dylan Frehner"
+      B12_EMAIL: "hi@dylanfrehner.com"
+      B12_RESUME_LINK: "https://dylanfrehner.com"
+
+      # Derived from GitHub context.
+      B12_REPOSITORY_LINK: "${{ github.server_url }}/${{ github.repository }}"
+      B12_ACTION_RUN_LINK: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      # Must be configured as a GitHub Actions secret with value 'hello-there-from-b12'.
+      B12_SIGNING_SECRET: "${{ secrets.B12_SIGNING_SECRET }}"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run B12 submission script
+        run: python submit_to_b12.py
+
